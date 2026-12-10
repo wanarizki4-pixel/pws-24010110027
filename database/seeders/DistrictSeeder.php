@@ -18,61 +18,77 @@ class DistrictSeeder extends Seeder
         // Kecamatan Kabupaten Kolaka
         $city = City::where('code', '74.01')->firstOrFail();
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.01.01',
-            'name' => 'Wundulako'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.01.01'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Wundulako'
+            ]
+        );
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.01.04',
-            'name' => 'Kolaka'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.01.04'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Kolaka'
+            ]
+        );
 
         // Kecamatan Kabupaten Konawe
         $city = City::where('code', '74.02')->firstOrFail();
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.02.01',
-            'name' => 'Lambuya'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.02.01'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Lambuya'
+            ]
+        );
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.02.02',
-            'name' => 'Unaaha'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.02.02'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Unaaha'
+            ]
+        );
 
         // Kecamatan Kota Kendari
         $city = City::where('code', '74.71')->firstOrFail();
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.71.01',
-            'name' => 'Mandonga'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.71.01'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Mandonga'
+            ]
+        );
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.71.02',
-            'name' => 'Kendari'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.71.02'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Kendari'
+            ]
+        );
 
         // Kecamatan Kota Bau Bau
         $city = City::where('code', '74.72')->firstOrFail();
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.72.01',
-            'name' => 'Betoambari'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.72.01'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Betoambari'
+            ]
+        );
 
-        District::create([
-            'city_id' => $city->id,
-            'code' => '74.72.02',
-            'name' => 'Wolio'
-        ]);
+        District::updateOrCreate(
+            ['code' => '74.72.02'],
+            [
+                'city_id' => $city->id,
+                'name' => 'Wolio'
+            ]
+        );
     }
 }

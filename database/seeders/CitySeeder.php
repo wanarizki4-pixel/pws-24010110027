@@ -17,28 +17,36 @@ class CitySeeder extends Seeder
     {
         $province = Province::where('code', 'SULTRA')->firstOrFail();
 
-        City::create([
-            'province_id' => $province->id,
-            'code' => '74.01',
-            'name' => 'Kabupaten Kolaka'
-        ]);
+        City::updateOrCreate(
+            ['code' => '74.01'],
+            [
+                'province_id' => $province->id,
+                'name' => 'Kabupaten Kolaka'
+            ]
+        );
 
-        City::create([
-            'province_id' => $province->id,
-            'code' => '74.02',
-            'name' => 'Kabupaten Konawe'
-        ]);
+        City::updateOrCreate(
+            ['code' => '74.02'],
+            [
+                'province_id' => $province->id,
+                'name' => 'Kabupaten Konawe'
+            ]
+        );
 
-        City::create([
-            'province_id' => $province->id,
-            'code' => '74.71',
-            'name' => 'Kota Kendari'
-        ]);
+        City::updateOrCreate(
+            ['code' => '74.71'],
+            [
+                'province_id' => $province->id,
+                'name' => 'Kota Kendari'
+            ]
+        );
 
-        City::create([
-            'province_id' => $province->id,
-            'code' => '74.72',
-            'name' => 'Kota Bau Bau'
-        ]);
+        City::updateOrCreate(
+            ['code' => '74.72'],
+            [
+                'province_id' => $province->id,
+                'name' => 'Kota Bau Bau'
+            ]
+        );
     }
 }
