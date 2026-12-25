@@ -171,6 +171,49 @@ Pengujian dilakukan menggunakan Postman dengan beberapa skenario:
 9. Restore City ketika Province induknya dihapus menghasilkan 409.
 10. Restore District ketika City induknya dihapus menghasilkan 409.
 
+## Bukti Respons Restore dari Postman
+
+### 1. Restore City Berhasil (200 OK)
+
+![Restore City Berhasil](screenshots/restore-city-200.png)
+
+- Method: POST
+- Endpoint: `/api/cities/7/restore`
+- Role: Admin
+- Status: 200 OK
+
+Contoh respons:
+
+```json
+{
+  "data": {
+    "id": 7,
+    "province_id": 8,
+    "code": "99.876",
+    "name": "Kota Percobaan Operator"
+  }
+}
+```
+
+### 2. Restore District Ditolak (409 Conflict)
+
+![Restore District Ditolak](screenshots/restore-district-409.png)
+
+- Method: POST
+- Endpoint: `/api/districts/11/restore`
+- Role: Admin
+- Status: 409 Conflict
+
+Contoh respons:
+
+```json
+{
+  "message": "City is deleted."
+}
+```
+
+
+
 ## Kesimpulan
 
 Project REST API Wilayah ini telah dikembangkan dengan fitur pengelolaan data Province, City, dan District. Pada Tugas 3, sistem telah dilengkapi dengan autentikasi JWT dan pembatasan hak akses berdasarkan role pengguna.
